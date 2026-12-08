@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A363102: Primality of Continued Fraction Denominators a(n) for n ≥ 3"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization proving Conjecture 1 of OEIS A363102
+    (`OeisA363102.a_eq_one_or_prime`): for every natural number `n ≥ 3`, the closed-form
+    sequence `a(n) = (n^2 - 2) / gcd(n^2 - 2, 2 * A051403(n - 3) + n * A051403(n - 4))`
+    is either `1` or prime. The statement matches `google-deepmind/formal-conjectures`
+    (`FormalConjectures/OEIS/363102.lean`) verbatim. Equivalence with the defining continued
+    fraction denominator and OEIS A363102 Conjecture 2 (prime multiplicities) are out of scope.
+  authors:
+    - "Markus Pattung"
+  responsible_maintainers:
+    - "Markus Pattung"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11A41"
+    - "11A05"
+    - "11B83"
+
+sources:
+  - title: "OEIS A363102: Denominator of the continued fraction 1/(2-3/(3-4/(4-5/(...(n-1)-n/(-2)))))"
+    authors:
+      - "Mohammed Bouras"
+    id: "https://oeis.org/A363102"
+    type: "web discussion"
+    location: "Conjecture 1 and Formula section"
+    relationship: "independently-proves"
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Formulates the closed-form sequence `a(n)` and Conjecture 1 (`a(n)` equals 1 or is prime for
+      `n ≥ 3`). This Lean formalization supplies an independent elementary proof of Conjecture 1
+      for the closed-form sequence `a(n)`.
+  - title: "OEIS Open: How many conjectures can language models turn into theorems?"
+    authors:
+      - "Tom Adamczewski"
+    id: "arXiv:2608.11941"
+    type: "paper"
+    location: "p. 17, Appendix A"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Records a proof sketch of OEIS A363102 Conjecture 1."
+  - title: "Advancing Mathematics Research with AI-Driven Formal Proof Search"
+    authors:
+      - "George Tsoukalas et al."
+    id: "arXiv:2605.22763"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Cited in `FormalConjectures/OEIS/363102.lean` as reporting an earlier formal proof."
+  - title: "OEIS A051403: a(n) = (n+2)*(a(n-1) - a(n-2)), starting with a(-1)=0 and a(0)=1"
+    authors:
+      - "Aleksandar Petojevic"
+    contributors:
+      - name: "Gary Detlefs"
+        role: "formula contributor"
+    id: "https://oeis.org/A051403"
+    type: "web discussion"
+    location: "Formula section"
+    relationship: "background"
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Supplies the auxiliary sequence `A051403(n) = (n + 2) * (∑ k ≤ n, k!) / 2` used in `a(n)`.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/339eb89fa3ccad70e71e864ec31b33ec5810345e/FormalConjectures/OEIS/363102.lean"
+    relationship: "builds-on"
+    note: >-
+      Reproduces `OeisA363102.a051403`, `OeisA363102.a`, and `OeisA363102.a_eq_one_or_prime`
+      verbatim from commit `339eb89fa3ccad70e71e864ec31b33ec5810345e` (where the theorem is `sorry`).
+  - id: "https://github.com/mo271/formal-conjectures/blob/a32396489dcb8f86c3549b93aa358ac6a10a3a1f/FormalConjectures/OEIS/363102.wip.lean"
+    relationship: "independent"
+    note: >-
+      Earlier work-in-progress formalization linked from `FormalConjectures/OEIS/363102.lean`; the
+      proof in this repository was developed independently.
+
+status:
+  scope: >-
+    Proves `OeisA363102.a_eq_one_or_prime` for all `n ≥ 3` without `sorry`, `native_decide`, or
+    custom axioms. As in `FormalConjectures/OEIS/363102.lean`, `a(n)` is defined directly by the
+    closed-form OEIS formula; equivalence with the continued fraction denominator and OEIS A363102
+    Conjecture 2 (prime multiplicities) are out of scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Automated Lean 4 formal proof-search pipeline"
+      tool_setup: >-
+        Human-directed AI-assisted proof search and Lean 4 formalization against Mathlib, paired
+        with human-supervised statement-alignment and standard-axiom audits against
+        `google-deepmind/formal-conjectures`.
+      prompting_notes: >-
+        Eliminated prime divisors `2, 3, 5` via modular arithmetic on `m = (k + 4)^2 - 2`, proved
+        `q^i ∣ gcd(m, b)` for `i * q ≤ k + 1` using factorial divisibility in
+        `2 b = m s + 2(k + 3)(k + 1)!`, and derived `7 q^(l + 1) ≤ m < (k + 4)^2 ≤ ((l + 1)q + 2)^2`,
+        contradicting `((j + 2)q + 2)^2 < 7 q^(j + 2)` for primes `q ≥ 7`.
+  notes: >-
+    Proof was generated with AI assistance and packaged and audited by Markus Pattung for
+    exact compatibility with `google-deepmind/formal-conjectures` and Palomar submission rules.
+
+fidelity:
+  divergences: >-
+    None relative to `FormalConjectures/OEIS/363102.lean` at commit
+    `339eb89fa3ccad70e71e864ec31b33ec5810345e` (only `FormalConjecturesUtil` imports, attributes,
+    and small-value test lemmas `a_3`–`a_7` are omitted). Note that `a(n)` uses the closed-form
+    OEIS formula rather than formalizing the finite continued fraction directly.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Markus Pattung"
+  notes: >-
+    Definitions and theorem statement were verified for exact syntactic alignment against
+    `FormalConjectures/OEIS/363102.lean`, and the proof was packaged into standalone Lean 4.35.0
+    module-mode files with no `sorry`, `admit`, `native_decide`, or custom axioms.
+
+alignment:
+  namespace: "OeisA363102"
+  statements:
+    - source: "OEIS A363102 Conjecture 1 (primality of a(n) for n ≥ 3)"
+      lean: "OeisA363102.a_eq_one_or_prime"
+      module: "Challenge / Solution"
+      status: "proved"
+      note: "Exact match to `FormalConjectures/OEIS/363102.lean`."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the OEIS entries A363102 and A051403 (CC-BY-SA-4.0), and the
+  problem statement from `google-deepmind/formal-conjectures`.

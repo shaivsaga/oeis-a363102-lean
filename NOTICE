@@ -1,0 +1,19 @@
+Third-Party Attribution Notice
+
+The mathematical definitions and conjecture statement formalized in this
+repository for OEIS sequence A363102 (contributed by Mohammed Bouras, May 19,
+2023) and auxiliary sequence A051403 (contributed by Aleksandar Petojevic, with
+closed-form expression contributed by Gary Detlefs, June 23, 2010) are derived
+from entries in The On-Line Encyclopedia of Integer Sequences (OEIS):
+
+  - https://oeis.org/A363102
+  - https://oeis.org/A051403
+
+OEIS entries are licensed under the Creative Commons Attribution-ShareAlike 4.0
+International License (CC-BY-SA-4.0):
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+The Lean 4 statement formulation (`a051403`, `a`, and `a_eq_one_or_prime`) is
+adapted from `FormalConjectures/OEIS/363102.lean` in
+`google-deepmind/formal-conjectures` under the Apache License, Version 2.0
+(see `LICENSE`).
